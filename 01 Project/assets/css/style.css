@@ -1,0 +1,833 @@
+:root {
+    --ryanair-blue: #073590;
+    --ryanair-dark: #052b75;
+    --ryanair-light: #e9f1ff;
+    --ryanair-yellow: #f4c430;
+    --ryanair-red: #e33b32;
+    --page-bg: #eef2f8;
+    --surface: #ffffff;
+    --surface-soft: #f6f8fc;
+    --text: #1a2436;
+    --muted: #5f6b7c;
+    --border: #d8e0ef;
+    --success: #198754;
+    --error: #c83b3b;
+    --shadow: 0 18px 40px rgba(8, 34, 88, 0.12);
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--page-bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+.container {
+    width: min(1180px, calc(100% - 2rem));
+    margin-inline: auto;
+}
+
+.utility-bar {
+    background: rgba(255, 255, 255, 0.18);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.utility-content {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.25rem;
+    padding: 0.65rem 0;
+}
+
+.utility-content a {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.84rem;
+    text-decoration: none;
+}
+
+.site-header {
+    background: linear-gradient(180deg, var(--ryanair-blue) 0%, #0b47b6 100%);
+    color: #ffffff;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    padding: 1rem 0;
+}
+
+.logo img {
+    display: block;
+    width: 132px;
+    height: auto;
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-list a {
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    padding-bottom: 0.35rem;
+}
+
+.nav-list a:hover,
+.nav-list a:focus-visible {
+    border-bottom: 3px solid var(--ryanair-yellow);
+}
+
+.portal-button,
+.menu-button {
+    margin-left: auto;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.75rem 1rem;
+    background: var(--ryanair-yellow);
+    color: #11244d;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.menu-button {
+    display: none;
+}
+
+.hero-section {
+    padding: 1.25rem 0 5rem;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(380px, 470px);
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.hero-copy {
+    align-self: center;
+    padding: 1rem 0.25rem 0 0;
+}
+
+.eyebrow {
+    margin: 0 0 0.5rem;
+    color: var(--ryanair-yellow);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero-copy h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 5vw, 4.3rem);
+    line-height: 1;
+}
+
+.hero-text {
+    max-width: 58ch;
+    margin: 1rem 0 0;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.03rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+}
+
+.primary-link,
+.secondary-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    border-radius: 999px;
+    padding: 0.8rem 1.25rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.primary-link {
+    background: var(--ryanair-yellow);
+    color: #16264e;
+}
+
+.secondary-link {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.hero-promo {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    min-height: 320px;
+    background:
+        linear-gradient(135deg, rgba(0,0,0,0.14), rgba(0,0,0,0.02)),
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.75) 0 10%, transparent 11%),
+        radial-gradient(circle at 78% 22%, rgba(255,255,255,0.65) 0 9%, transparent 10%),
+        linear-gradient(125deg, #f3d36d 0%, #b8e6ff 40%, #f6f0df 55%, #bc8357 100%);
+    box-shadow: var(--shadow);
+}
+
+.hero-promo::before {
+    content: "";
+    position: absolute;
+    inset: auto -40px -70px auto;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.promo-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100%;
+    padding: 2rem;
+}
+
+.promo-overline {
+    margin: 0 0 0.3rem;
+    color: #13326d;
+    font-weight: 800;
+}
+
+.hero-promo h2 {
+    max-width: 9ch;
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(2.4rem, 4vw, 4rem);
+    line-height: 0.92;
+    text-transform: uppercase;
+    text-shadow: 4px 4px 0 var(--ryanair-blue);
+}
+
+.hero-promo p {
+    max-width: 32ch;
+    margin: 0.75rem 0 0;
+    color: #12306b;
+    font-weight: 700;
+}
+
+.hero-promo a {
+    display: inline-block;
+    margin-top: 1rem;
+    align-self: flex-start;
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    background: var(--ryanair-yellow);
+    color: #10224a;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.promo-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--ryanair-red);
+    color: #ffffff;
+    font-size: 1.55rem;
+    font-weight: 900;
+    line-height: 1.05;
+    text-align: center;
+    transform: rotate(-10deg);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+}
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 1.5rem;
+    margin-top: -3rem;
+    padding-bottom: 2.5rem;
+    align-items: start;
+}
+
+.booking-card,
+.summary-card,
+.promo-card,
+.destination-panel {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+}
+
+.booking-card {
+    padding: 2rem;
+}
+
+.section-heading h2,
+.summary-card h2,
+.destination-copy h2,
+.center-heading h2 {
+    margin: 0;
+    color: var(--ryanair-blue);
+}
+
+.section-heading p:not(.eyebrow) {
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+}
+
+fieldset {
+    margin: 0 0 1.25rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-soft);
+}
+
+legend {
+    padding: 0 0.45rem;
+    color: var(--ryanair-blue);
+    font-weight: 800;
+}
+
+.trip-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.trip-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.8rem 1rem;
+    background: #ffffff;
+    font-weight: 700;
+}
+
+.trip-option input {
+    width: auto;
+    min-height: auto;
+}
+
+.form-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.two-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.three-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: var(--ryanair-blue);
+    font-weight: 800;
+}
+
+input,
+select {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 0.95rem;
+    background: #ffffff;
+    color: var(--text);
+    font: inherit;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--ryanair-yellow);
+    box-shadow: 0 0 0 4px rgba(244, 196, 48, 0.22);
+}
+
+.extras-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.checkbox-card {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    background: #ffffff;
+}
+
+.checkbox-card input,
+.checkbox-row input {
+    width: auto;
+    min-height: auto;
+}
+
+.checkbox-card strong,
+.checkbox-card small {
+    display: block;
+}
+
+.checkbox-card strong {
+    color: var(--ryanair-blue);
+}
+
+.checkbox-card small {
+    color: var(--muted);
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 1rem;
+    font-weight: 700;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.primary-button,
+.secondary-button {
+    border: 0;
+    border-radius: 999px;
+    padding: 0.95rem 1.35rem;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.primary-button {
+    background: var(--ryanair-yellow);
+    color: #12224b;
+}
+
+.secondary-button {
+    background: #dfe7f7;
+    color: var(--ryanair-blue);
+}
+
+.summary-card {
+    position: sticky;
+    top: 1rem;
+    padding: 1.5rem;
+}
+
+.summary-card .eyebrow {
+    color: var(--ryanair-blue);
+}
+
+.summary-card > p:not(.eyebrow) {
+    color: var(--muted);
+}
+
+.summary-list {
+    display: grid;
+    gap: 0.85rem;
+    margin: 1.5rem 0;
+}
+
+.summary-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.8rem;
+}
+
+.summary-list dt {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.summary-list dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 800;
+    color: var(--ryanair-blue);
+}
+
+.status-box {
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    background: linear-gradient(180deg, #edf4ff, #ffffff);
+    border: 1px solid #d6e5ff;
+}
+
+.status-box strong {
+    color: var(--ryanair-blue);
+}
+
+.status-box p {
+    margin: 0.45rem 0 0;
+    color: var(--muted);
+}
+
+.status-box.has-error {
+    border-color: rgba(200, 59, 59, 0.35);
+    background: #fff3f3;
+}
+
+.status-box.is-ready {
+    border-color: rgba(25, 135, 84, 0.35);
+    background: #f2fbf6;
+}
+
+.field-message,
+.form-message {
+    min-height: 1.3rem;
+    margin: 0.4rem 0 0;
+    font-size: 0.88rem;
+}
+
+.form-message {
+    margin-top: 1rem;
+    font-weight: 700;
+}
+
+.has-error input,
+.has-error select {
+    border-color: rgba(200, 59, 59, 0.8);
+}
+
+.has-error .field-message,
+.error-message {
+    color: var(--error);
+}
+
+.has-success .field-message,
+.success-message {
+    color: var(--success);
+}
+
+.center-heading {
+    text-align: center;
+}
+
+.promo-grid {
+    padding-bottom: 2.5rem;
+}
+
+.promo-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.promo-card {
+    padding: 1.4rem;
+}
+
+.promo-card h3 {
+    margin: 0.15rem 0 0.45rem;
+    font-size: 1.4rem;
+    line-height: 1.15;
+}
+
+.promo-card p {
+    margin: 0;
+}
+
+.promo-card a {
+    display: inline-block;
+    margin-top: 1rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.promo-label {
+    color: var(--ryanair-blue);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.promo-card--yellow {
+    background: linear-gradient(135deg, #fff7d8, #ffffff);
+}
+
+.promo-card--blue {
+    background: linear-gradient(135deg, #073590, #0b47b6);
+    color: #ffffff;
+}
+
+.promo-card--blue .promo-label,
+.promo-card--blue a,
+.promo-card--blue h3 {
+    color: #ffffff;
+}
+
+.promo-card--light {
+    background: linear-gradient(135deg, #f6f9ff, #ffffff);
+}
+
+.destination-panel {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+}
+
+.destination-copy p:not(.eyebrow) {
+    color: var(--muted);
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.destination-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 220px;
+    border-radius: var(--radius-md);
+    padding: 1.2rem;
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(8, 34, 88, 0.12);
+}
+
+.destination-card:nth-child(1) {
+    background: linear-gradient(140deg, #0f397f, #1da0f0);
+}
+
+.destination-card:nth-child(2) {
+    background: linear-gradient(140deg, #f2b644, #0b47b6);
+}
+
+.destination-card:nth-child(3) {
+    background: linear-gradient(140deg, #0b47b6, #052b75);
+}
+
+.destination-card span {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0.35rem 0.65rem;
+    background: rgba(255, 255, 255, 0.15);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.destination-card h3 {
+    position: absolute;
+    left: 1.2rem;
+    bottom: 1rem;
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.site-footer {
+    background: #f0f2f6;
+    border-top: 1px solid #dce2ec;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 2rem 0;
+}
+
+.footer-grid h2 {
+    margin: 0 0 0.8rem;
+    color: var(--ryanair-blue);
+    font-size: 1.1rem;
+}
+
+.footer-grid a {
+    display: block;
+    margin: 0.4rem 0;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+@media (max-width: 960px) {
+    .hero-grid,
+    .booking-layout,
+    .destination-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-card {
+        position: static;
+    }
+
+    .promo-cards,
+    .destination-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .three-columns,
+    .two-columns,
+    .extras-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 820px) {
+    .utility-content {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .menu-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .portal-button {
+        order: 2;
+        margin-left: 0;
+    }
+
+    .nav-list {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 0.9rem;
+        padding: 1rem;
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-list.is-open {
+        display: flex;
+    }
+
+    .hero-section {
+        padding-bottom: 4rem;
+    }
+
+    .booking-layout {
+        margin-top: -2rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .booking-card,
+    .destination-panel {
+        padding: 1.3rem;
+    }
+
+    fieldset {
+        padding: 1rem;
+    }
+
+    .hero-copy h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-promo {
+        min-height: 280px;
+    }
+}
+
+   .travellers-control {
+       display: grid;
+       grid-template-columns: 48px minmax(80px, 1fr) 48px;
+       gap: 0.5rem;
+       align-items: center;
+   }
+
+.travellers-control input {
+    text-align: center;
+    font-weight: 800;
+}
+
+.travellers-button {
+    width: 48px;
+    min-height: 48px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--ryanair-blue);
+    color: #ffffff;
+    font: inherit;
+    font-size: 1.25rem;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.travellers-button:hover,
+.travellers-button:focus-visible {
+    background: var(--ryanair-dark);
+}
+
+@media (max-width: 640px) {
+    .travellers-control {
+        grid-template-columns: 48px 1fr 48px;
+    }
+}

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ryanair boekingsformulier</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="utility-bar">
+        <div class="container utility-content">
+            <a href="#">Plan</a>
+            <a href="#">Veelgestelde vragen</a>
+            <a href="#">Mijn boekingen</a>
+            <a href="#">Aanmelden</a>
+        </div>
+    </div>
+
+    <nav class="main-nav container" aria-label="Hoofdnavigatie">
+        <a class="logo" href="#" aria-label="Ryanair startpagina">
+            <img src="assets/img/ryanair-logo.png" alt="Ryanair logo">
+        </a>
+
+        <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mainMenu">
+            Menu
+        </button>
+
+        <ul class="nav-list" id="mainMenu">
+            <li><a href="#bookingSection">Vluchten</a></li>
+            <li><a href="#deals">Deals</a></li>
+            <li><a href="#services">Extra's</a></li>
+            <li><a href="#inspiratie">Bestemmingen</a></li>
+            <li><a href="#footer">Service &amp; contact</a></li>
+        </ul>
+
+        <a class="portal-button" href="#">myRyanair</a>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <p class="eyebrow">Vluchten boeken</p>
+                <h1>Goedkope vluchten naar populaire bestemmingen</h1>
+                <p class="hero-text">
+                    Zoek snel je vlucht, kies je reisdata en bekijk meteen een duidelijk overzicht van je reis en richtprijs.
+                </p>
+                <div class="hero-actions">
+                    <a class="primary-link" href="#bookingSection">Nu zoeken</a>
+                    <a class="secondary-link" href="#deals">Bekijk deals</a>
+                </div>
+            </div>
+
+            <article class="hero-promo" aria-label="Zomerpromotie">
+                <div class="promo-badge">Vanaf<br>€ 74</div>
+                <div class="promo-content">
+                    <p class="promo-overline">Zomerdeals</p>
+                    <h2>De zomer wacht niet</h2>
+                    <p>Populaire citytrips en zonbestemmingen aan een scherpe richtprijs.</p>
+                    <a href="#bookingSection">Boek nu</a>
+                </div>
+            </article>
+        </div>
+    </section>
+</header>
+
+<main>
+    <section class="booking-layout container" id="bookingSection" aria-labelledby="bookingTitle">
+        <article class="booking-card">
+            <div class="section-heading">
+                <p class="eyebrow">Boekingsformulier</p>
+                <h2 id="bookingTitle">Zoek je Ryanair-vlucht</h2>
+                <p>Vul je reisgegevens in en controleer onmiddellijk de beschikbaarheid en richtprijs.</p>
+            </div>
+
+            <form id="bookingForm" novalidate>
+                <fieldset>
+                    <legend>Reis</legend>
+
+                    <div class="form-grid two-columns">
+                        <div class="form-group" id="fieldDepartureAirport">
+                            <label for="departureAirport">Vertrek</label>
+                            <select id="departureAirport" name="departureAirport">
+                                <option value="">Kies een luchthaven</option>
+                                <option value="Brussel-Charleroi">Brussel-Charleroi</option>
+                                <option value="Brussel-Zaventem">Brussel-Zaventem</option>
+                                <option value="Eindhoven">Eindhoven</option>
+                                <option value="Lille">Lille</option>
+                            </select>
+                            <p class="field-message" id="departureAirportMessage"></p>
+                        </div>
+
+                        <div class="form-group" id="fieldDestination">
+                            <label for="destination">Bestemming</label>
+                            <select id="destination" name="destination">
+                                <option value="">Kies een bestemming</option>
+                                <option value="Dublin">Dublin</option>
+                                <option value="Londen Stansted">Londen Stansted</option>
+                                <option value="Madrid">Madrid</option>
+                                <option value="Milaan Bergamo">Milaan Bergamo</option>
+                                <option value="Marrakech">Marrakech</option>
+                                <option value="Paphos">Paphos</option>
+                            </select>
+                            <p class="field-message" id="destinationMessage"></p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid three-columns">
+                        <div class="form-group" id="fieldDepartureDate">
+                            <label for="departureDate">Heendatum</label>
+                            <input type="date" id="departureDate" name="departureDate">
+                            <p class="field-message" id="departureDateMessage"></p>
+                        </div>
+
+                        <div class="form-group" id="fieldReturnDate">
+                            <label for="returnDate">Terugdatum</label>
+                            <input type="date" id="returnDate" name="returnDate">
+                            <p class="field-message" id="returnDateMessage"></p>
+                        </div>
+
+                        <div class="form-group" id="fieldTravellers">
+                            <label for="travellers">Reizigers</label>
+
+                            <div class="travellers-control">
+                                <button class="travellers-button" type="button" id="decreaseTravellers" aria-label="Aantal reizigers verlagen">
+                                    -
+                                </button>
+
+                                <input type="number" id="travellers" name="travellers" value="1" min="1" max="6">
+
+                                <button class="travellers-button" type="button" id="increaseTravellers" aria-label="Aantal reizigers verhogen">
+                                    +
+                                </button>
+                            </div>
+
+                            <p class="field-message" id="travellersMessage"></p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid two-columns">
+                        <div class="form-group" id="fieldFarePackage">
+                            <label for="farePackage">Tariefpakket</label>
+                            <select id="farePackage" name="farePackage">
+                                <option value="basic">Basic</option>
+                                <option value="regular">Regular</option>
+                                <option value="plus">Plus</option>
+                            </select>
+                            <p class="field-message" id="farePackageMessage"></p>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Hoofdreiziger</legend>
+
+                    <div class="form-grid three-columns">
+                        <div class="form-group" id="fieldFirstName">
+                            <label for="firstName">Voornaam</label>
+                            <input type="text" id="firstName" name="firstName" placeholder="Voornaam">
+                            <p class="field-message" id="firstNameMessage"></p>
+                        </div>
+
+                        <div class="form-group" id="fieldLastName">
+                            <label for="lastName">Achternaam</label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Familienaam">
+                            <p class="field-message" id="lastNameMessage"></p>
+                        </div>
+
+                        <div class="form-group" id="fieldBirthDate">
+                            <label for="birthDate">Geboortedatum</label>
+                            <input type="date" id="birthDate" name="birthDate">
+                            <p class="field-message" id="birthDateMessage"></p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid two-columns">
+                        <div class="form-group" id="fieldEmail">
+                            <label for="email">E-mailadres</label>
+                            <input type="email" id="email" name="email" placeholder="naam@example.com">
+                            <p class="field-message" id="emailMessage"></p>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Extra's</legend>
+
+                    <div class="extras-grid">
+                        <div class="form-group" id="fieldLuggage">
+                            <label class="checkbox-card" for="luggage">
+                                <input type="checkbox" id="luggage" name="luggage" value="bagage">
+                                <span>
+                                    <strong>Extra ruimbagage</strong>
+                                    <small>+ € 32 per reiziger</small>
+                                </span>
+                            </label>
+                            <p class="field-message" id="luggageMessage"></p>
+                        </div>
+
+                        <div class="form-group" id="fieldInsurance">
+                            <label class="checkbox-card" for="insurance">
+                                <input type="checkbox" id="insurance" name="insurance" value="insurance">
+                                <span>
+                                    <strong>Reisverzekering</strong>
+                                    <small>+ € 21 per reiziger</small>
+                                </span>
+                            </label>
+                            <p class="field-message" id="insuranceMessage"></p>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="fieldTerms">
+                        <label class="checkbox-row" for="terms">
+                            <input type="checkbox" id="terms" name="terms">
+                            <span>Ik ga akkoord met de voorwaarden.</span>
+                        </label>
+                        <p class="field-message" id="termsMessage"></p>
+                    </div>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button class="primary-button" type="submit">Beschikbaarheid controleren</button>
+                    <button class="secondary-button" type="reset" id="resetButton">Wissen</button>
+                </div>
+            </form>
+
+            <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        </article>
+
+        <aside class="summary-card" aria-label="Boekingsoverzicht">
+            <p class="eyebrow">Live overzicht</p>
+            <h2 id="summaryTitle">Je vlucht</h2>
+            <p id="summaryRoute">Kies een luchthaven en bestemming.</p>
+
+            <dl class="summary-list">
+                <div>
+                    <dt>Heen</dt>
+                    <dd id="summaryDepartureDate">Nog niet gekozen</dd>
+                </div>
+                <div>
+                    <dt>Terug</dt>
+                    <dd id="summaryReturnDate">Nog niet gekozen</dd>
+                </div>
+                <div>
+                    <dt>Reizigers</dt>
+                    <dd id="summaryTravellers">1 reiziger</dd>
+                </div>
+                <div>
+                    <dt>Richtprijs</dt>
+                    <dd id="summaryPrice">€ 0,00</dd>
+                </div>
+            </dl>
+
+            <div class="status-box" id="statusBox">
+                <strong>Status</strong>
+                <p id="bookingStatus">Vul het formulier in om je boeking te controleren.</p>
+            </div>
+        </aside>
+    </section>
+
+    <section class="promo-grid container" id="deals" aria-labelledby="promoTitle">
+        <div class="section-heading center-heading">
+            <p class="eyebrow">Deals en services</p>
+            <h2 id="promoTitle">Handige extra's voor je reis</h2>
+        </div>
+
+        <div class="promo-cards">
+            <article class="promo-card promo-card--yellow">
+                <p class="promo-label">Bagage</p>
+                <h3>Extra ruimbagage nodig?</h3>
+                <p>Voeg eenvoudig extra ruimbagage toe aan je boeking.</p>
+                <a href="#bookingSection">Bekijk opties</a>
+            </article>
+
+            <article class="promo-card promo-card--blue">
+                <p class="promo-label">Verzekering</p>
+                <h3>Reis met extra zekerheid</h3>
+                <p>Kies voor een reisverzekering tijdens het boeken.</p>
+                <a href="#bookingSection">Voeg toe</a>
+            </article>
+
+            <article class="promo-card promo-card--light" id="services">
+                <p class="promo-label">Tariefpakketten</p>
+                <h3>Basic, Regular of Plus</h3>
+                <p>Kies het tariefpakket dat het best bij je reis past.</p>
+                <a href="#bookingSection">Kies pakket</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="destination-panel container" id="inspiratie" aria-labelledby="inspirationTitle">
+        <div class="destination-copy">
+            <p class="eyebrow">Ontdek meer</p>
+            <h2 id="inspirationTitle">Inspiratie voor je volgende reis</h2>
+            <p>Ontdek populaire bestemmingen voor een korte citytrip, een zonnige vakantie of een weekend weg.</p>
+        </div>
+
+        <div class="destination-grid">
+            <article class="destination-card">
+                <span>Citytrip</span>
+                <h3>Dublin</h3>
+            </article>
+            <article class="destination-card">
+                <span>Zon</span>
+                <h3>Marrakech</h3>
+            </article>
+            <article class="destination-card">
+                <span>Cultuur</span>
+                <h3>Madrid</h3>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer" id="footer">
+    <div class="container footer-grid">
+        <div>
+            <h2>Handige links</h2>
+            <a href="#">Klantenservice</a>
+            <a href="#">Vluchtinfo</a>
+            <a href="#">Veelgestelde vragen</a>
+        </div>
+        <div>
+            <h2>Bestemmingen</h2>
+            <a href="#">Dublin</a>
+            <a href="#">Madrid</a>
+            <a href="#">Marrakech</a>
+        </div>
+        <div>
+            <h2>Nuttige info</h2>
+            <a href="#">Reisvoorwaarden</a>
+            <a href="#">Privacybeleid</a>
+            <a href="#">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>
